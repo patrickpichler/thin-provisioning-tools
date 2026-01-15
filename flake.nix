@@ -23,7 +23,16 @@
             openssl
             pkg-config
             rust-bin.beta.latest.default
+            rust-analyzer
+            udev
+            lvm2
+            clang_18
           ];
+          nativeBuildInputs = with pkgs; [
+            pkg-config
+            rustPlatform.bindgenHook
+          ];
+          LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
         };
       }
     );
